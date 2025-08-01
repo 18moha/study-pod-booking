@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USIU-Africa Study Pod Booking</title>
+    <style>
+        :root{--usiu-blue-dark:#002D62;--usiu-blue-medium:#004085;--usiu-blue-light:#e0f2f7;--usiu-gold:#FFD700;--usiu-gold-dark:#DAA520;--text-dark:#333;--text-light:#fff;--border-light:#cce5ff;--error-red:#dc3545;--error-bg:#f8d7da;}
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;margin:20px;background-color:var(--usiu-blue-light);color:var(--text-dark);line-height:1.6;}
+        .container{max-width:950px;margin:0 auto;background-color:var(--text-light);padding:25px 30px;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,.15);}
+        h1{color:var(--usiu-blue-dark);text-align:center;margin-bottom:30px;border-bottom:2px solid var(--usiu-blue-light);padding-bottom:15px;}
+        h2{color:var(--usiu-blue-medium);margin-top:25px;margin-bottom:15px;padding-left:10px;border-left:4px solid var(--usiu-gold);}
+        .section-box{background-color:var(--usiu-blue-light);border:1px solid var(--border-light);border-radius:8px;padding:20px;margin-bottom:25px;box-shadow:inset 0 1px 3px rgba(0,0,0,.05);}
+        label{display:block;margin-bottom:8px;font-weight:600;color:var(--usiu-blue-dark);}
+
+
+        select,input[type=time],input[type=text]{width:calc(100% - 20px);padding:12px 10px;margin-bottom:18px;border:1px solid var(--border-light);border-radius:5px;box-sizing:border-box;font-size:1rem;transition:border-color .2s,box-shadow .2s;}
+        select:focus,input[type=time]:focus,input[type=text]:focus{border-color:var(--usiu-gold);outline:none;box-shadow:0 0 0 .2rem rgba(255,215,0,.3);}
+        button{background-color:var(--usiu-blue-dark);color:var(--text-light);padding:12px 25px;border:none;border-radius:5px;cursor:pointer;font-size:1rem;font-weight:600;transition:background-color .2s ease,transform .1s ease;}
+        button:hover{background-color:var(--usiu-blue-medium);transform:translateY(-1px);}
+
+        #errors{color:var(--error-red);background-color:var(--error-bg);border:1px solid var(--error-red);padding:12px 15px;border-radius:5px;margin-top:20px;display:none;font-weight:500;}
+        table{width:100%;border-collapse:collapse;margin-top:20px;background-color:var(--text-light);border:1px solid var(--border-light);border-radius:5px;overflow:hidden;}
+        th,td{border:1px solid var(--border-light);padding:12px 15px;text-align:left;}
+
+        th{background-color:var(--usiu-blue-medium);color:var(--text-light);font-weight:600;}
+        tbody tr:nth-child(even){background-color:var(--usiu-blue-light);}
+        tbody tr:hover{background-color:#d1eff6;}
+        .remove-btn{background-color:var(--error-red);color:var(--text-light);border:none;padding:8px 12px;border-radius:4px;cursor:pointer;font-size:.9rem;transition:background-color .2s ease;}
+        .remove-btn:hover{background-color:#c82333;}
+        .insights-list{list-style:none;padding:0;margin-top:15px;}
+        .insights-list li{margin-bottom:10px;padding-bottom:5px;border-bottom:1px dotted var(--border-light);}
+        .insights-list li:last-child{border-bottom:none;}
+        .insights-list strong{color:var(--usiu-blue-dark);font-weight:700;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>USIU-Africa Study Pod Booking System</h1>
+        <section class="section-box">
+            <h2>Book a Study Pod</h2>
+            <form id="bookingForm">
+                <div><label for="podSelect">Select Pod:</label><select id="podSelect" required aria-label="Select Study Pod"></select></div>
+                <div><label for="timeInput">Booking Time (1-hour block):</label><input type="time" id="timeInput" step="3600" required aria-label="Booking Time"></div>
+                <div><label for="studentIdsInput">Student IDs (comma-separated):</label><input type="text" id="studentIdsInput" placeholder="e.g., SST-101,SIT-045,SST-901" required aria-label="Student IDs"></div>
+                <button type="submit">Book Pod</button>
+            </form>
+            <div id="errors" role="alert" aria-live="polite"></div>
+        </section>
+        <section class="section-box">
+            <h2>Current Bookings</h2>
+            <table>
+                <thead><tr><th>#</th><th>Pod</th><th>Time</th><th># Students</th><th>Student IDs</th><th>Actions</th></tr></thead>
+                <tbody id="bookingsTableBody"><tr><td colspan="6">No bookings yet.</td></tr></tbody>
+            </table>
+        </section>
+        <section class="section-box">
+            <h2>Operational Insights</h2>
+            <ul class="insights-list">
+                <li>Total bookings made today: <strong id="totalBookings">0</strong></li>
+                <li>Total unique students served: <strong id="totalUniqueStudents">0</strong></li>
+                <li>Busiest hour: <strong id="busiestHour">N/A</strong></li>
+                <li>Fill-rate per pod for the whole day:</li>
+                <ul id="fillRateList" class="insights-list"><li>No pods to display fill rates.</li></ul>
+                <li>Flagged duplicates attempted (Rule 2 or 3 violations): <strong id="flaggedDuplicates">0</strong></li>
+            </ul>
+        </section>
+</div>
+<script src="script.js"></script>
+<button id="undo-button">Undo Last Booking</button>
+<button id="redo-button">Redo Last Undo</button>
+</body>
+</html>
